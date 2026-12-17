@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然交互观察 · 人设哨兵</title>
+<style>
+:root{--ink:#1a3437;--quiet:#536d70;--line:#dbe5e3;--teal:#096960;--pale:#e4f4ef;--sand:#fbf1db;--gold:#8a581a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f6;font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}main{width:min(1160px,94%);margin:auto;padding:28px 0 50px}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:.04em}h2{font-size:19px}small,.muted,label,footer{font-size:13px;color:var(--quiet)}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast{margin:20px 0}.brand{font-size:13px;letter-spacing:.14em;font-weight:700}.brand:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#1a9481;box-shadow:0 0 0 4px #dcf0ea;margin:0 10px 0 4px}
+.panel,.tile{border:1px solid var(--line);background:white;border-radius:18px;padding:21px;margin-top:16px;box-shadow:0 3px 10px #113b3604}.tools{padding:15px 19px;margin-top:0}.switch{display:flex;gap:4px;background:#e5eceb;border-radius:12px;padding:4px}button,input{font:inherit;color:inherit;border-radius:9px;padding:8px 14px;border:1px solid var(--line);background:#fff;min-height:40px}button{cursor:pointer;font-weight:600;font-size:14px}button:disabled{cursor:not-allowed;opacity:.48}button:hover:not(:disabled){filter:brightness(.95)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #df9828;outline-offset:3px}.switch button{border:none;min-height:36px;background:transparent;padding:6px 22px}.switch [aria-pressed=true],.primary{background:var(--teal);color:white;border-color:transparent}form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}input{display:block;width:100%;min-width:0;font-size:14px;padding:7px 9px;margin-top:3px}label{display:block;min-width:0}.notice{margin:10px 3px;font-size:14px;color:var(--quiet)}.warn{color:#88470a;background:var(--sand);padding:11px;border-radius:10px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tile{margin-top:4px}.tile b{display:block;font-size:clamp(23px,3vw,32px);margin:5px 0;line-height:1.3}.tile:first-child{background:#124e4b;color:white}.tile:first-child small{color:#c4e9e1}.tile small{display:block}.tag{color:var(--teal);background:var(--pale);font-size:12px;padding:4px 10px;border-radius:8px}.scroll{overflow:auto;max-height:520px;margin:16px -2px 0}table{border-spacing:0;width:100%;font-size:14px;white-space:nowrap;text-align:right}th,td{padding:11px 15px;border-bottom:1px solid #e7eeec}thead th{background:#eff4f3;color:var(--quiet);font-size:13px;position:sticky;top:0;z-index:2}th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1;box-shadow:1px 0 var(--line);max-width:230px;white-space:normal;overflow-wrap:anywhere;min-width:135px}thead th:first-child{background:#eff4f3;z-index:3}tbody th{font-weight:500}tbody tr:hover>*{background:#f1f9f6}.baseline td:nth-child(2){background:#f1faf7;font-weight:700;color:var(--teal)}.bar{position:relative;display:inline-block;min-width:76px;padding-bottom:4px}.bar:after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(to right,#50ad9f var(--v),#e2eeeb var(--v));border-radius:6px}.lock{background:#f3f8f7;padding:16px;border-radius:13px;margin-top:16px}.lock p{font-size:14px}.lock button{white-space:nowrap}details{margin-top:20px}summary{cursor:pointer;font-weight:650}li{margin:6px 0}ul{padding-left:1.3em}footer{padding:16px 3px}#ranges{margin-top:6px}#models tbody tr.unknown>*{color:var(--gold);background:#fffaf0}
+@media(max-width:760px){main{padding-top:18px}.panel,.tile{padding:15px}.tiles{grid-template-columns:repeat(2,1fr);gap:8px}.switch,form,.lock button{width:100%}.switch button,label{flex:1}form button{width:100%}th,td{padding:10px;font-size:13px}th:first-child{min-width:108px;max-width:135px}.tile small{font-size:12px}.tile b{overflow-wrap:anywhere}.mast{margin:14px 0}}
+.switchline{display:flex;align-items:center;gap:10px}.switchline input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--teal)}.notes .defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin-top:14px}
+.notes summary{font-weight:700;cursor:pointer}
+.notes .def{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.notes .term{flex:none;font-size:12px;font-weight:700;color:var(--teal);background:var(--pale);border-radius:7px;padding:2px 8px;line-height:1.45;white-space:nowrap}
+.notes .desc{font-size:13px;color:var(--quiet);line-height:1.55}
+.notes .wide{grid-column:1/-1}
+.notes .foot{margin-top:12px;font-size:12px;color:var(--quiet)}
+@media(max-width:760px){.notes .defs{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<nav class="row"><span class="brand">人设哨兵 / 观察台</span><a href="./panel">← 返回主面板</a></nav>
+<header class="mast"><h1>自然交互观察</h1><p class="muted">观察她的聊天节奏与表达变化。只做统计，不评判人格，也不改写回复。</p></header>
+<div class="panel row tools"><div class="switch" role="group" aria-label="会话类型"><button id="private" aria-pressed="true">私聊</button><button id="group" aria-pressed="false">群聊</button></div>
+<form id="filter"><label>开始日期 · 北京时间<input required type="date" id="start"></label><label>结束日期 · 最多 31 天<input required type="date" id="end"></label><button id="query" class="primary">查询</button></form></div>
+<div class="panel row tools"><div><strong>每日日报</strong><p class="muted" id="dailyHint">读取中…</p></div><label class="switchline"><input type="checkbox" id="dailyEnabled"><span>定期发送</span></label></div>
+<div id="notice" class="notice" role="status" aria-live="polite">正在读取统计…</div>
+<div id="results" hidden>
+<section class="tiles" id="tiles" aria-label="样本概览"></section>
+<section class="panel"><div class="row"><h2>实际模型对比</h2><span class="tag" id="scope"></span></div><p class="muted">按同频道执行记录中的静态发送文本与时间匹配。未匹配的回复归为「未归因」，不按主模型推测。可横向滚动查看全部指标。</p><div class="scroll" tabindex="0" role="region" aria-label="实际模型统计"><table id="models"></table></div></section>
+<section class="panel"><div class="row"><h2>基线对照</h2><span class="tag">按会话类型分别保存</span></div><p class="muted" id="ranges"></p><div class="scroll" tabindex="0" role="region" aria-label="基线统计"><table class="baseline" id="compare"></table></div>
+<div class="lock row"><div><strong id="lockTitle">认可基线</strong><p class="muted" id="reason"></p></div><button type="button" id="freeze" disabled>冻结为认可基线</button></div></section>
+</div>
+<details class="panel" open><summary>统计口径与限制</summary><ul class="muted"><li>统计仅含 OneBot 已发送的机器人消息，按发送时间聚合，群聊和私聊分开；不计入旧日报评分。</li><li>同一频道连续 8 秒内连发算一轮，中途有人发言即断。每轮条数、多条轮和恰好三条轮用于观察节奏，不代表好坏。</li><li>仅媒体轮包括图片、语音等，不等于纯表情包。完全重复指与同频道近 5 条文本比较。空样本或缺值显示为「—」。</li><li>历史参照按旧时间窗口重新统计，不等于原来的哨兵分数。破折号、对仗、确认腔等只是表达特征，不代表人格评分，也不能用来识别模型。</li><li>认可基线只由你手动确认。选择已结束的完整日期，当前场景至少 200 条文本；尽量挑选口吻自然、模型稳定的时间段。不会自动冻结。</li></ul></details>
+<details class="panel notes" open><summary>指标说明（每条指标什么意思）</summary>
+<div class="defs">
+<div class="def"><span class="term">文本条数</span><span class="desc">范围内已发送的文本消息数。</span></div>
+<div class="def"><span class="term">含文本轮数</span><span class="desc">含有至少一条文本的轮次数。</span></div>
+<div class="def"><span class="term">平均字数</span><span class="desc">文本消息的平均字数。</span></div>
+<div class="def"><span class="term">每轮平均文本</span><span class="desc">每一轮平均发了几条文本。</span></div>
+<div class="def"><span class="term">多条轮</span><span class="desc">一轮里连发多条文本的轮次占比。</span></div>
+<div class="def"><span class="term">恰好三条轮</span><span class="desc">一轮正好发三条文本的占比。</span></div>
+<div class="def"><span class="term">破折号</span><span class="desc">文本中带「——」的占比。</span></div>
+<div class="def"><span class="term">对仗</span><span class="desc">带「不是…而是」这类句式的占比。</span></div>
+<div class="def"><span class="term">确认腔</span><span class="desc">「我记下了 / 这话我认 / 收下了」等确认式表达的占比。</span></div>
+<div class="def"><span class="term">总结腔</span><span class="desc">「总的来说 / 综上所述 / 说到底」等总结式表达的占比。</span></div>
+<div class="def"><span class="term">问句结尾</span><span class="desc">以问句收尾的文本占比。</span></div>
+<div class="def"><span class="term">称呼词</span><span class="desc">开头带称呼的占比（由「观察台称呼词」配置决定；没配显示「—」）。</span></div>
+<div class="def"><span class="term">完全重复</span><span class="desc">与同频道近 5 条文本完全相同的占比。</span></div>
+<div class="def"><span class="term">仅媒体轮</span><span class="desc">一轮只有图片或语音、没有文本的轮次占比。</span></div>
+<div class="def"><span class="term">模型归因覆盖率</span><span class="desc">能按同频道执行记录匹配到实际模型的文本占比；匹配不到归「未归因」，不按主模型猜。</span></div>
+<div class="def wide"><span class="term">怎么算一轮</span><span class="desc">同频道连续发送、间隔 8 秒内算一轮；中间有人说话就会断开。</span></div>
+</div>
+<p class="foot">这些只是表达和节奏的统计特征，不代表好坏，也不是人格评分。</p>
+</details>
+<footer>人设哨兵 · 自然交互观察　/　北京时间 UTC+8</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), scenes={private:'私聊',group:'群聊'};
+const metrics=[['n','文本条数',''],['turns','含文本轮数',''],['avg_len','平均字数','字'],['avg_parts','每轮平均文本','条'],['multi','多条轮'],['three','恰好三条轮'],['dash','破折号'],['contrast','对仗'],['confirm','确认腔'],['summary','总结腔'],['question','问句结尾'],['address','称呼词'],['repeat','完全重复'],['media','仅媒体轮'],['coverage','模型归因覆盖率']];
+let data=null,scene='private',busy=false;
+const valid=v=>typeof v==='number'&&Number.isFinite(v);
+function fmt(v,unit='%'){return valid(v)?v.toLocaleString('zh-CN',{maximumFractionDigits:2})+unit:'—'}
+function el(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
+function message(s,warn=false){$('notice').textContent=s;$('notice').className='notice'+(warn?' warn':'')}
+function cell(tr,v,unit='%'){
+ const td=el('td'),span=el('span',fmt(v,unit));if(unit==='%'&&valid(v)){span.className='bar';span.style.setProperty('--v',Math.max(0,Math.min(100,v))+'%')}
+ td.append(span);tr.append(td)
+}
+function table(id,headers){const t=$(id);t.replaceChildren();const row=t.createTHead().insertRow();for(const label of headers){const th=el('th',label);th.scope='col';row.append(th)}return t.createTBody()}
+function row(body,label){const tr=body.insertRow(),th=el('th',label);th.scope='row';tr.append(th);return tr}
+function render(){
+ for(const key of Object.keys(scenes))$(key).setAttribute('aria-pressed',String(scene===key));
+ if(!data)return;
+ const s=data.scenes[scene],now=s.now||{},a=s.approved,range=data.start+' 至 '+data.end;
+ $('scope').textContent=scenes[scene]+' · '+range;
+ $('tiles').replaceChildren();for(const [i,desc] of [[0,'本期样本'],[1,'不含仅媒体轮'],[3,'按含文本轮计算'],[14,'可匹配的文本占比']]){
+ const [key,title,unit]=metrics[i],d=el('article');d.className='tile';d.append(el('small',title),el('b',fmt(now[key],unit)),el('small',desc));$('tiles').append(d)}
+ const models=table('models',['模型',...metrics.map(m=>m[1])]);
+ const entries=Object.entries(s.models||{}).sort((a,b)=>(b[1]?.n||0)-(a[1]?.n||0));
+ for(const [name,v] of entries){const tr=row(models,name);if(name==='未归因')tr.className='unknown';for(const [key,,unit] of metrics)cell(tr,v?.[key],unit)}
+ if(!entries.length){const td=models.insertRow().insertCell();td.colSpan=metrics.length+1;td.textContent='所选场景暂无模型样本';td.style.textAlign='left'}
+ $('ranges').textContent='历史参照：'+(data.history_start&&data.history_end?data.history_start+' 至 '+data.history_end:'暂无')+'　｜　认可基线：'+(a?a.start+' 至 '+a.end:'尚未冻结');
+ const comp=table('compare',['指标','本期','历史参照','认可基线']);for(const [key,title,unit] of metrics){const tr=row(comp,title);for(const stats of [now,s.history,a?.stats])cell(tr,stats?.[key],unit)}
+ $('lockTitle').textContent=scenes[scene]+' · '+(a?'更新认可基线':'建立认可基线');
+ message(data.limited?'本次统计受限，结果可能不完整，无法冻结。':!now.n?'所选范围没有文本样本。':'当前统计：'+range+' · '+scenes[scene],!!data.limited);
+ $('results').hidden=false;check()
+}
+function check(){
+ const s=data?.scenes?.[scene],n=s?.now?.n;
+ const why=!data?'请先查询。':$('start').value!==data.start||$('end').value!==data.end?'日期已修改，请先查询。':data.limited?'统计不完整，请缩小日期范围。':!data.today||data.end>=data.today?'仅可冻结完整日，请将结束日期设在今天之前。':!valid(n)||n<200?'样本不足，还需 '+(200-(n||0))+' 条文本。':!data.digest?'缺少校验标识，请重新查询。':'';
+ $('reason').textContent=why||'将保存本期 '+fmt(n,'')+' 条文本的统计快照，需再次确认。';$('freeze').disabled=busy||!!why
+}
+function lock(on){busy=on;for(const id of ['start','end','query','private','group'])$(id).disabled=on;check()}
+async function request(path,options={}){const res=await fetch(path,{cache:'no-store',credentials:'same-origin',...options});if(options.method==='POST'&&[401,403].includes(res.status))throw Error('需要 NA 管理员权限，请使用管理员账号登录，或使用本机随附的冻结工具。');let d;try{d=await res.json()}catch{throw Error('接口未返回统计数据，请检查登录状态（HTTP '+res.status+'）。')}if(!res.ok||!d?.ok)throw Error(d?.error||'请求失败：HTTP '+res.status);return d}
+async function load(q='',saved=false){
+ lock(true);message('正在读取统计…');$('results').hidden=true;data=null;
+ try{const d=await request('./api/observe'+q);if(!d.scenes?.private||!d.scenes?.group)throw Error('场景数据不完整。');data=d;for(const id of ['start','end']){$(id).value=d[id];$(id).max=d.today||''}render();if(saved)message('已冻结'+scenes[scene]+'认可基线，统计已刷新。')}
+ catch(e){data=null;message((saved?'冻结已成功，但刷新失败。':'查询失败：')+e.message,true)}finally{lock(false)}
+}
+for(const id of ['start','end'])$(id).oninput=check;
+for(const key of Object.keys(scenes))$(key).onclick=()=>{scene=key;render()};
+$('filter').onsubmit=e=>{e.preventDefault();if(busy)return;const start=$('start').value,end=$('end').value,days=(Date.parse(end)-Date.parse(start))/86400000+1;if(!(days>=1&&days<=31)){message('请按先后顺序选择日期，含首尾最多 31 天。',true);return}load('?'+new URLSearchParams({start,end}))};
+$('freeze').onclick=async()=>{
+ check();if($('freeze').disabled)return;
+ const {start,end,digest}=data,s=data.scenes[scene];
+ if(!window.confirm(`确定将${scenes[scene]} ${start} 至 ${end}（${s.now.n} 条文本）冻结为认可基线？\n${s.approved?'将替换已有认可基线。':''}不会修改另一场景或聊天记录。`))return;
+ lock(true);message('正在保存认可基线…');try{await request('./api/observe/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({start,end,scene,digest})});await load('?'+new URLSearchParams({start,end}),true)}catch(e){message('冻结失败：'+e.message,true);lock(false)}
+};
+async function loadDaily(){
+ try{const d=await request('./api/observe/settings');$('dailyEnabled').checked=!!d.enabled;$('dailyHint').textContent=d.enabled?`已开启 · 每天 ${d.hour}:00 发送到配置会话`:`已关闭 · 每天 ${d.hour}:00 不会发送`;}catch(e){$('dailyHint').textContent='读取失败：'+e.message}
+}
+$('dailyEnabled').onchange=async()=>{
+ const enabled=$('dailyEnabled').checked;
+ try{const d=await request('./api/observe/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled})});$('dailyHint').textContent=d.enabled?`已开启 · 每天 ${d.hour}:00 发送到配置会话`:`已关闭 · 每天 ${d.hour}:00 不会发送`;}catch(e){$('dailyEnabled').checked=!enabled;$('dailyHint').textContent='切换失败：'+e.message}
+};
+loadDaily();
+load();
+</script></body></html>
